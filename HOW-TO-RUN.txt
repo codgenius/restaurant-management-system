@@ -1,0 +1,224 @@
+================================================================================
+        RESTAURANT MANAGEMENT SYSTEM - HOW TO RUN LOCALLY
+================================================================================
+
+📦 WHAT YOU RECEIVED
+--------------------
+A file called: restaurant-system.zip
+This contains a complete Java web application with a modern UI.
+
+
+📋 PREREQUISITES (Install These First)
+--------------------
+1. Java 8 or higher
+   - Check if installed: java -version
+   - Download from: https://www.oracle.com/java/technologies/downloads/
+
+2. Maven
+   - Check if installed: mvn -version
+   - Download from: https://maven.apache.org/download.cgi
+
+
+🚀 STEP-BY-STEP INSTRUCTIONS
+--------------------
+
+STEP 1: Extract the Project
+----------------------------
+- Unzip the restaurant-system.zip file
+- You should see a folder called "trainingWithTime"
+
+
+STEP 2: Open Terminal/Command Prompt
+----------------------------
+- Windows: Press Win+R, type "cmd", press Enter
+- Mac/Linux: Open Terminal application
+
+
+STEP 3: Navigate to Project Directory
+----------------------------
+cd path/to/trainingWithTime
+
+Example:
+- Windows: cd C:\Users\YourName\Downloads\trainingWithTime
+- Mac/Linux: cd ~/Downloads/trainingWithTime
+
+
+STEP 4: Build the Project
+----------------------------
+Run this command:
+
+    mvn clean compile
+
+Wait for it to finish (takes 10-30 seconds).
+You should see "BUILD SUCCESS" at the end.
+
+
+STEP 5: Start the Server
+----------------------------
+Run this command:
+
+    java -cp target/classes com.restaurant.app.LiveServer
+
+You should see: "Live server running at http://localhost:8080"
+
+⚠️ Keep this terminal window open! Don't close it.
+
+
+STEP 6: Open Your Browser
+----------------------------
+Open any web browser and go to:
+
+    http://localhost:8080
+
+You should see the Restaurant System home page!
+
+
+🎯 HOW TO USE THE APPLICATION
+--------------------
+
+1. HOME PAGE (http://localhost:8080)
+   - Shows all available pages
+   - Click on any card to navigate
+
+2. TABLE PAGES (Customer View)
+   - Click "Table 1" or "Table 2"
+   - Browse dishes by category (Starters, Meat, Fish, Desserts)
+   - Click "Add to Cart" on any dish
+   - Click "Open Cart" to see your items
+   - Add special comments (like "No onions")
+   - Click "Submit Order to Kitchen"
+
+3. CHEF PAGE (http://localhost:8080/chef)
+   - See all pending orders from tables
+   - View what dishes customers ordered
+   - See special comments
+   - Click "Mark Table Ready" when food is prepared
+
+4. WAITER PAGE (http://localhost:8080/waiter)
+   - See all tables and their status
+   - Click "Order Complete" when served (only works when Ready=true)
+   - Page auto-refreshes every 2 seconds
+
+5. OWNER PAGE (http://localhost:8080/owner)
+   - Add new dishes to the menu
+   - Edit or delete existing dishes
+   - View all table orders
+   - See total cash flow
+   - Serve bills to customers
+
+
+📖 SUGGESTED DEMO FLOW
+--------------------
+Try this to see the full workflow:
+
+1. Go to Table 1 → Add 2-3 dishes → Submit order
+2. Go to Chef Page → See the order → Mark Table Ready
+3. Go to Waiter Page → See Ready=true → Click Order Complete
+4. Go to Owner Page → View the table → Serve the bill
+5. Owner Page → Add a new dish to see it appear in menus
+
+
+🛑 HOW TO STOP THE SERVER
+--------------------
+- In the terminal where the server is running
+- Press: Ctrl + C (Command + C on Mac)
+
+
+⚠️ TROUBLESHOOTING
+--------------------
+
+Problem: "Port 8080 already in use"
+Solution: Another program is using port 8080
+  - Windows: netstat -ano | findstr :8080
+  - Mac/Linux: lsof -i :8080
+  - Kill that process or restart your computer
+
+
+Problem: "mvn command not found"
+Solution: Maven is not installed or not in PATH
+  - Install Maven from: https://maven.apache.org/download.cgi
+  - Follow installation instructions for your OS
+
+
+Problem: "java command not found"
+Solution: Java is not installed or not in PATH
+  - Install Java JDK 8 or higher
+  - Verify with: java -version
+
+
+Problem: Build fails with errors
+Solution: Try cleaning and rebuilding
+  - Run: mvn clean
+  - Then: mvn compile
+  - Make sure you're in the trainingWithTime folder
+
+
+Problem: Browser shows blank page
+Solution: 
+  - Make sure server is running (check terminal)
+  - Try refreshing the page (Ctrl+R or Cmd+R)
+  - Try a different browser
+  - Clear browser cache
+
+
+🧪 RUNNING TESTS (Optional)
+--------------------
+To verify everything works, run the test suite:
+
+    mvn test
+
+You should see: "Tests run: 56, Failures: 0, Errors: 0"
+
+
+📁 PROJECT STRUCTURE
+--------------------
+trainingWithTime/
+├── src/
+│   ├── main/java/              ← Application code
+│   │   └── com/restaurant/app/
+│   │       ├── LiveServer.java ← Main HTTP server
+│   │       ├── model/          ← Data models
+│   │       └── service/        ← Business logic
+│   └── test/java/              ← Unit tests (56 tests)
+├── target/                     ← Compiled classes (created after build)
+├── pom.xml                     ← Maven configuration
+├── INSTRUCTIONS.md             ← Detailed documentation
+└── HOW-TO-RUN.txt             ← This file!
+
+
+💡 QUICK TIPS
+--------------------
+- All data is stored in memory (resets when server stops)
+- You can open multiple browser tabs for different roles
+- Try adding dishes as Owner, then viewing them as Customer
+- The Chef and Waiter pages show real-time order flow
+- All pages have modern, responsive design with animations
+
+
+🎨 FEATURES TO NOTICE
+--------------------
+✅ Beautiful gradient backgrounds
+✅ Smooth hover animations on cards and buttons
+✅ Color-coded categories (Starters, Meat, Fish, Desserts)
+✅ Emoji icons throughout the interface
+✅ Responsive design (works on different screen sizes)
+✅ Real-time updates on Waiter page
+✅ Clean, modern typography
+
+
+📞 NEED HELP?
+--------------------
+If something doesn't work:
+1. Make sure Java 8+ and Maven are installed
+2. Check that you're in the correct directory
+3. Try the troubleshooting steps above
+4. Make sure no other program is using port 8080
+
+
+================================================================================
+                    ENJOY THE RESTAURANT SYSTEM! 🍽️
+================================================================================
+
+Questions or feedback? Contact the person who sent you this project.
+
+Last Updated: May 2, 2026
